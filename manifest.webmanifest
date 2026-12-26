@@ -1,0 +1,17 @@
+{
+  "name": "EMO Prep \u2013 Number Theory",
+  "short_name": "EMO Prep",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Offline-friendly Ethiopian Mathematical Olympiad number theory lessons and practice.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
