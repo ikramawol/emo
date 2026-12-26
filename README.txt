@@ -1,19 +1,22 @@
-EMO PREP – NUMBER THEORY PWA
+EMO PREP — Progressive Web App
+================================
+Files: index.html, styles.css, app.js, sw.js, manifest.webmanifest, icon.svg
 
-Files:
-- index.html, styles.css, app.js: the app
-- manifest.webmanifest: install metadata
-- sw.js: offline cache service worker
-- icon.svg: app icon
+Features:
+- 15 curriculum topics organized into six units
+- Notes and worked examples
+- Topic search and priority filters
+- Interactive practice questions with explanations
+- Mixed timed mock exam
+- Progress, saved topics and score history stored locally
+- Responsive phone and desktop layout
+- Service worker for offline use after first successful visit
 
-To run/install:
-1. Extract the ZIP.
-2. Upload the folder to a static HTTPS host (for example GitHub Pages or Netlify), OR run a local web server.
-3. Open the HTTPS URL in Chrome on Android.
-4. Use the browser menu > Install app / Add to Home screen.
+Run locally:
+Serve this folder over localhost (for example, VS Code Live Server). Service workers and install prompts require HTTPS or localhost.
 
-Important:
-- Service workers do not work from a file:// URL. Use HTTPS or localhost.
-- Lessons and the quiz are cached for offline use after the first successful visit.
-- External resource websites still require internet.
-- Lesson completion and quiz score are saved in the browser's local storage on that device.
+Publish:
+Upload all files and folders to the root of a GitHub repository. In Settings > Pages choose Deploy from a branch, main, /(root), then Save.
+
+Scope note:
+This is an independent study resource based on the supplied EMO first-round screenshots and the 2023 second-round paper topics discussed in the conversation. It is not an official syllabus. The IMO 2026 PDF can be used separately as advanced practice; its six problems are not presented as official EMO exam content.

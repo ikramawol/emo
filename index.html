@@ -1,62 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Progressive Ethiopian Mathematical Olympiad number theory course with notes, examples and practice.">
-  <title>EMO Number Theory</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><meta name="description" content="Ethiopian Mathematical Olympiad study and practice">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>EMO Prep — Olympiad Training</title>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="mark">∑</span><div><strong>EMO Prep</strong><small>Number Theory · Level 1</small></div></div>
-  <button id="installBtn" class="install" hidden>Install app</button>
-</header>
-<div class="progress-wrap"><div class="progress-label"><span>Course progress</span><b id="progressText">0% complete</b></div><div class="track"><div id="progressBar"></div></div></div>
-<nav class="tabs" aria-label="Main navigation">
-  <button class="tab active" data-page="learn">Learn</button>
-  <button class="tab" data-page="practice">Practice</button>
-  <button class="tab" data-page="resources">Resources</button>
-  <button class="tab" data-page="progress">My progress</button>
-</nav>
-<main>
-<section id="learn" class="page active">
-  <div class="hero"><span class="eyebrow">YOUR OLYMPIAD COURSE</span><h1>Number theory</h1><p>Build the foundations, understand the reasoning, then tackle Olympiad-style problems.</p><div class="chips"><span>7 core topics</span><span>Worked examples</span><span>Offline-ready</span></div></div>
-  <div class="section-head"><div><h2>Lessons</h2><p>Work through them in order.</p></div><span class="tag">START HERE</span></div>
-  <div id="lessonList" class="lesson-list"></div>
-  <article class="panel tip"><strong>How to study</strong><p>Read a concept, cover the solution and try the example yourself, then complete the practice questions. Keep a mistake log: write what you misunderstood and how to recognize that problem next time.</p></article>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">∑</span><span><b>EMO PREP</b><small>OLYMPIAD TRAINING</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+  <button class="nav-item" data-page="learn"><span>▤</span> Learn topics</button>
+  <button class="nav-item" data-page="practice"><span>✳</span> Practice</button>
+  <button class="nav-item" data-page="mock"><span>◷</span> Mock exam</button>
+  <button class="nav-item" data-page="progress"><span>▥</span> My progress</button>
+  <div class="sidebar-bottom"><div class="offline-pill"><i></i> Offline-ready after first visit</div><small>Built for focused problem solving.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open navigation">☰</button><div><span class="top-eyebrow">ETHIOPIAN MATHEMATICAL OLYMPIAD</span><h1 id="pageTitle">Your training dashboard</h1></div><button id="installBtn" class="btn btn-outline" hidden>＋ Install app</button></header>
+<section id="dashboard" class="page active">
+ <div class="hero"><div><span class="eyebrow light">YOUR OLYMPIAD WORKSPACE</span><h2>Think clearly.<br><em>Prove confidently.</em></h2><p>Build the foundations, practise unfamiliar problems, and learn to write complete solutions.</p><button class="btn btn-light" data-goto="learn">Continue learning <b>→</b></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="math-symbol">π<br><span>∑</span></div><div class="float-chip chip-a">a² + b²</div><div class="float-chip chip-b">GCD(a,b)</div><div class="float-chip chip-c">∠ABC</div></div></div>
+ <div class="stat-grid"><article class="stat-card"><span>TOPICS</span><strong id="topicCount">15</strong><small>Across 6 learning units</small></article><article class="stat-card"><span>COMPLETED</span><strong id="doneCount">0</strong><small id="doneSub">Keep building your streak</small></article><article class="stat-card"><span>BEST PRACTICE</span><strong id="bestScore">—</strong><small>Highest recorded score</small></article><article class="stat-card"><span>BOOKMARKS</span><strong id="bookmarkCount">0</strong><small>Problems saved to revisit</small></article></div>
+ <div class="section-row"><div><span class="eyebrow">YOUR CURRICULUM</span><h2>Six learning units</h2></div><button class="text-btn" data-goto="learn">View all topics →</button></div>
+ <div id="unitCards" class="unit-grid"></div>
+ <div class="section-row"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue studying</h2></div></div>
+ <div id="continueCard" class="continue-card"></div>
+</section>
+<section id="learn" class="page">
+ <div class="page-intro"><span class="eyebrow">THE FULL CURRICULUM</span><h2>Learn the tools behind the problems.</h2><p>Move from foundations to advanced Olympiad reasoning. Mark topics complete as you master them.</p></div>
+ <div class="toolbar"><label class="searchbox">⌕ <input id="topicSearch" placeholder="Search topics or subtopics..." aria-label="Search topics"></label><select id="unitFilter" aria-label="Filter by learning unit"><option value="all">All learning units</option></select><select id="levelFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="Core">Core priority</option><option value="High">High priority</option><option value="Supporting">Supporting</option></select></div>
+ <div id="topicList" class="topic-list"></div>
 </section>
 <section id="lesson" class="page">
-  <button class="back" id="backLessons">← All lessons</button>
-  <div id="lessonContent"></div>
-  <div class="lesson-actions"><button id="completeLesson" class="primary">Mark lesson complete</button><button id="nextLesson" class="secondary">Next lesson →</button></div>
+ <button class="back-link" id="backToTopics">← All topics</button><div id="lessonContent"></div>
+ <div class="lesson-actions"><button class="btn btn-outline" id="bookmarkTopic">☆ Save topic</button><button class="btn btn-primary" id="completeTopic">Mark complete ✓</button><button class="btn btn-primary" id="nextTopic">Next topic →</button></div>
 </section>
 <section id="practice" class="page">
-  <div class="section-head"><div><h1>Practice set 1</h1><p>Six questions, from foundations to reasoning.</p></div><span class="tag">6 QUESTIONS</span></div>
-  <div class="panel"><p><strong>Instructions:</strong> Try without a calculator. Select one answer for each question, then submit to see your score and explanations.</p><div id="quiz"></div><button id="submitQuiz" class="primary full">Submit answers</button><div id="quizResult" aria-live="polite"></div><button id="retryQuiz" class="secondary full" hidden>Try again</button></div>
+ <div class="page-intro"><span class="eyebrow">ACTIVE RECALL</span><h2>Practise until the method sticks.</h2><p>Original questions inspired by common Olympiad skills. Choose a unit or mix everything.</p></div>
+ <div class="toolbar"><select id="practiceFilter"><option value="all">All topics · Mixed practice</option></select><select id="practiceLevel"><option value="all">All difficulty levels</option><option value="Foundation">Foundation</option><option value="Intermediate">Intermediate</option><option value="Olympiad">Olympiad</option></select><button class="btn btn-primary" id="startPractice">Start practice</button></div>
+ <div id="practiceArea" class="practice-area"><div class="empty-state"><div>✳</div><h3>Ready when you are</h3><p>Choose a topic and start a practice set. Explanations appear after you submit.</p></div></div>
 </section>
-<section id="resources" class="page">
-  <div class="section-head"><div><h1>Free resources</h1><p>Use these for extra reading and practice.</p></div></div>
-  <div class="resource-list">
-    <a class="resource panel" href="https://karpmathematics.org" target="_blank" rel="noopener"><span class="resource-icon">K</span><div><strong>Karp Mathematics</strong><p>Large problem archive with topic and difficulty filters.</p><small>karpmathematics.org ↗</small></div></a>
-    <a class="resource panel" href="https://jpsaha.github.io/MOTP/notes/" target="_blank" rel="noopener"><span class="resource-icon">N</span><div><strong>Olympiad notes by Jyoti Prakash Saha</strong><p>Topic-based notes for number theory, algebra, geometry and combinatorics.</p><small>jpsaha.github.io ↗</small></div></a>
-    <a class="resource panel" href="https://mathcastle.org/courses/olympiad-course/notes" target="_blank" rel="noopener"><span class="resource-icon">M</span><div><strong>MathCastle Olympiad notes</strong><p>Guided lessons, examples, quick checks and problem-solving techniques.</p><small>mathcastle.org ↗</small></div></a>
-    <a class="resource panel" href="https://imoolympiad.com/learn/" target="_blank" rel="noopener"><span class="resource-icon">I</span><div><strong>IMO Olympiad Learning</strong><p>Beginner-friendly lessons, examples, hints and solutions.</p><small>imoolympiad.com ↗</small></div></a>
-    <a class="resource panel" href="https://artofproblemsolving.com/articles/files/SatoNT.pdf" target="_blank" rel="noopener"><span class="resource-icon">A</span><div><strong>AoPS Number Theory PDF</strong><p>More detailed theory and challenging contest problems.</p><small>artofproblemsolving.com ↗</small></div></a>
-  </div>
-  <p class="muted note">External websites need an internet connection. The lessons and quiz inside this app work offline after the app has been loaded and cached.</p>
+<section id="mock" class="page">
+ <div class="page-intro"><span class="eyebrow">EXAM SIMULATION</span><h2>Mixed Olympiad challenge.</h2><p>Try a timed set, then review every explanation. This is original practice, not an official EMO paper.</p></div>
+ <div class="mock-intro panel"><div><b>12 questions</b><span>Mixed topics · Multiple choice</span></div><div><b>35 minutes</b><span>Suggested practice time</span></div><div><b>Review mode</b><span>Solutions after submission</span></div></div>
+ <button class="btn btn-primary" id="startMock">Begin mock exam →</button><div id="mockArea" class="practice-area"></div>
 </section>
 <section id="progress" class="page">
-  <div class="section-head"><div><h1>My progress</h1><p>Your progress is saved on this device.</p></div></div>
-  <div class="stats"><div class="panel"><span>Lessons completed</span><strong id="lessonsDone">0 / 7</strong></div><div class="panel"><span>Latest quiz score</span><strong id="latestScore">Not attempted</strong></div></div>
-  <div class="panel"><h3>Completed lessons</h3><div id="completedList" class="completed-list"></div></div>
-  <button id="resetProgress" class="danger">Reset my progress</button>
+ <div class="page-intro"><span class="eyebrow">YOUR DEVELOPMENT</span><h2>Progress you can build on.</h2><p>Completion, practice scores and saved topics stay on this device.</p></div>
+ <div class="progress-layout"><div class="panel"><h3>Topic completion</h3><div class="big-progress"><strong id="progressPercent">0%</strong><div class="progress-track"><i id="progressFill"></i></div><span id="progressLabel">0 of 15 topics completed</span></div><div id="unitProgress"></div></div><div class="panel"><h3>Practice history</h3><div id="scoreHistory"></div><h3 class="subhead">Saved topics</h3><div id="savedTopics"></div></div></div>
+ <button class="btn btn-danger" id="resetProgress">Reset progress on this device</button>
 </section>
-</main>
-<footer>EMO Prep · Number Theory <span>Made for learning, one idea at a time.</span></footer>
+<footer>EMO PREP <span>Independent study resource · Not an official EMO publication</span></footer>
+</main></div>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
