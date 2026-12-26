@@ -1,22 +1,14 @@
-EMO PREP — Progressive Web App
-================================
-Files: index.html, styles.css, app.js, sw.js, manifest.webmanifest, icon.svg
+EMO PREP — Olympiad Training PWA
 
-Features:
-- 15 curriculum topics organized into six units
-- Notes and worked examples
-- Topic search and priority filters
-- Interactive practice questions with explanations
-- Mixed timed mock exam
-- Progress, saved topics and score history stored locally
-- Responsive phone and desktop layout
-- Service worker for offline use after first successful visit
+Updated version includes a separate illustrative worked example for every one of the 15 curriculum topics. Each example is shown in the topic lesson after the notes, with a question, step-by-step reasoning, and a takeaway.
 
-Run locally:
-Serve this folder over localhost (for example, VS Code Live Server). Service workers and install prompts require HTTPS or localhost.
+Files:
+- index.html: app structure
+- styles.css: responsive design and example-card styling
+- app.js: lessons, illustrative examples, practice questions, progress and mock exam
+- sw.js: offline caching (cache version updated to v6)
+- manifest.webmanifest and icon.svg: installable app metadata and icon
 
-Publish:
-Upload all files and folders to the root of a GitHub repository. In Settings > Pages choose Deploy from a branch, main, /(root), then Save.
+To publish: extract this ZIP and replace the existing repository files, keeping index.html at the repository root. Commit the changes, then hard-refresh the desktop browser (Ctrl+Shift+R). If the site is installed as a PWA, close and reopen it after the new deployment so its service worker can update.
 
-Scope note:
-This is an independent study resource based on the supplied EMO first-round screenshots and the 2023 second-round paper topics discussed in the conversation. It is not an official syllabus. The IMO 2026 PDF can be used separately as advanced practice; its six problems are not presented as official EMO exam content.
+The examples are original teaching examples, not official EMO past-paper questions. The curriculum is an independent study guide, not an official syllabus.
